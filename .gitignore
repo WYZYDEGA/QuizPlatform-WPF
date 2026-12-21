@@ -1,0 +1,27 @@
+﻿# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.slnx.bak
+*.sln.bak
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# Local SQLite database
+*.db
+*.db-shm
+*.db-wal
+
+# Logs and temp
+*.log
+*.tmp
+TestResults/
+
+# Exclude RegistrationWindow for now
+QuizPlatform/pWindows/RegistrationWindow.xaml
+QuizPlatform/pWindows/RegistrationWindow.xaml.cs
