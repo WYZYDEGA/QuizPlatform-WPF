@@ -25,3 +25,4 @@ TestResults/
 # Exclude RegistrationWindow for now
 QuizPlatform/pWindows/RegistrationWindow.xaml
 QuizPlatform/pWindows/RegistrationWindow.xaml.cs
+*.csproj.user
