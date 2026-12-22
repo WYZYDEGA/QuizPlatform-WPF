@@ -4,14 +4,14 @@
         Title="Вход в систему тестирования"
         Style="{StaticResource AppWindow}" WindowStartupLocation="CenterScreen">
     <Canvas Width="400" Height="340">
-        <Border Canvas.Left="25" Canvas.Top="20" Width="350" Height="300" Background="White" CornerRadius="12"/>
-        <TextBlock Canvas.Left="25" Canvas.Top="40" Width="350" TextAlignment="Center" Text="Авторизация" FontSize="20" FontWeight="Bold"/>
-        <TextBlock Canvas.Left="50" Canvas.Top="94" Text="Логин:"/>
-        <TextBox x:Name="TxtLogin" Canvas.Left="120" Canvas.Top="90" Width="230" Height="28"/>
-        <TextBlock Canvas.Left="50" Canvas.Top="134" Text="Пароль:"/>
-        <PasswordBox x:Name="TxtPassword" Canvas.Left="120" Canvas.Top="130" Width="230" Height="28"/>
-        <Button Canvas.Left="120" Canvas.Top="180" Width="230" Height="34" Content="Войти" Click="OnLogin"/>
-        <Button Canvas.Left="50" Canvas.Top="228" Width="300" Height="34" Content="Добавить студента / преподавателя" Click="OnOpenRegistration"/>
-        <TextBlock x:Name="LblError" Canvas.Left="50" Canvas.Top="280" Width="300" TextAlignment="Center" Foreground="Red"/>
+        <Border Canvas.Left="25" Canvas.Top="15" Width="350" Height="315" Background="White" CornerRadius="12" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+        <TextBlock Canvas.Left="25" Canvas.Top="33" Width="350" TextAlignment="Center" Text="Авторизация" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+        <TextBlock Canvas.Left="60" Canvas.Top="65" Text="Логин:" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+        <TextBox x:Name="TxtLogin" Canvas.Left="52" Canvas.Top="86" Width="298" Height="28" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+        <TextBlock Canvas.Left="60" Canvas.Top="131" Text="Пароль:" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+        <PasswordBox x:Name="TxtPassword" Canvas.Left="52" Canvas.Top="152" Width="298" Height="28" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+        <Button Canvas.Left="52" Canvas.Top="199" Width="298" Height="34" Content="Войти" Click="OnLogin" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+        <Button Canvas.Left="51" Canvas.Top="253" Width="300" Height="34" Content="Добавить студента / преподавателя" Click="OnOpenRegistration" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+        <TextBlock x:Name="LblError" Canvas.Left="52" Canvas.Top="303" Width="300" TextAlignment="Center" Foreground="Red" HorizontalAlignment="Left" VerticalAlignment="Top"/>
     </Canvas>
 </Window>

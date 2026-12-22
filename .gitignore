@@ -5,7 +5,7 @@
 *.userosscache
 *.slnx.bak
 *.sln.bak
-
+.env
 # Build outputs
 [Bb]in/
 [Oo]bj/
@@ -24,3 +24,4 @@ TestResults/
 
 # Exclude
 *.csproj.user
+AssemblyInfo.cs

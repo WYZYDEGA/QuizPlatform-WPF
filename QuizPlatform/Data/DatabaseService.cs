@@ -100,7 +100,7 @@ namespace QuizPlatform.Data
             }
         }
 
-        //пользователи
+        //Users
         public User? Authenticate(string login, string password)
         {
             using var c = Open();
@@ -260,7 +260,7 @@ namespace QuizPlatform.Data
             }
         }
 
-        //вопроы
+        //Questions
         public int CreateQuestion(Question q)
         {
             using var c = Open();
@@ -305,7 +305,7 @@ namespace QuizPlatform.Data
             cmd.ExecuteNonQuery();
         }
 
-        //ответы
+        //Answers
         public void CreateAnswerOption(AnswerOption o)
         {
             using var c = Open();
@@ -345,7 +345,7 @@ namespace QuizPlatform.Data
             cmd.ExecuteNonQuery();
         }
 
-        //попытки
+        //Attempts
         public int StartAttempt(int testId, int studentId)
         {
             using var c = Open();

@@ -31,7 +31,7 @@ namespace QuizPlatform.pWindows
 
             if (login.Length == 0 || password.Length == 0)
             {
-                MessageBox.Show("Введите логин и пароль");
+                MessageBox.Show("Введите логин и пароль"," ", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -42,9 +42,12 @@ namespace QuizPlatform.pWindows
                 return;
             }
 
-            RegisteredLogin = login;
-            MessageBox.Show("Пользователь зарегистрирован");
-            DialogResult = true;
+            var user = App.Db.Authenticate(TxtLogin.Text.Trim().ToLower(), TxtPassword.Password);
+            if (user is null)
+            {
+                RegLblError.Text = "Неверный логин или пароль";
+                return;
+            }
         }
     }
 }
