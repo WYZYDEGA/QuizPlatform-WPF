@@ -120,6 +120,23 @@ namespace QuizPlatform.Data
                 };
             return null;
         }
+        public bool Register(string login, string password, string role)
+        {
+            using var c = Open();
+            using var check = c.CreateCommand();
+            check.CommandText = "SELECT COUNT(*) FROM Users WHERE lower(Login)=$l;";
+            check.Parameters.AddWithValue("$l", login.ToLower());
+            if (Convert.ToInt64(check.ExecuteScalar()) > 0) return false;
+
+            using var cmd = c.CreateCommand();
+            cmd.CommandText = "INSERT INTO Users (Login,Password,FullName,Role) VALUES ($l,$p,$n,$r);";
+            cmd.Parameters.AddWithValue("$l", login.ToLower());
+            cmd.Parameters.AddWithValue("$p", password);
+            cmd.Parameters.AddWithValue("$n", login);
+            cmd.Parameters.AddWithValue("$r", role);
+            cmd.ExecuteNonQuery();
+            return true;
+        }
 
         public List<User> GetAllStudents()
         {

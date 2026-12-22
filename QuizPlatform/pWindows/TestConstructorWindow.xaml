@@ -1,43 +1,39 @@
 ﻿<Window x:Class="QuizPlatform.pWindows.TestConstructorWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:QuizPlatform.pWindows"
-        mc:Ignorable="d"
-        Title="Конструктор теста" Height="700" Width="850">
-    <Grid>
-        <TextBlock Text="Название теста:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,20,0,0" Width="100" Height="20"/>
-        <TextBox x:Name="TxtTitle" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,20,0,0" Width="300" Height="25"/>
-        <TextBlock Text="Время (мин):" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="450,20,0,0" Width="80" Height="20"/>
-        <TextBox x:Name="TxtTime" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="540,20,0,0" Width="60" Height="25" Text="30"/>
-        <TextBlock Text="Описание:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,60,0,0" Width="100" Height="20"/>
-        <TextBox x:Name="TxtDesc" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,60,0,0" Width="600" Height="25"/>
-        <Button Content="Сохранить тест" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,100,0,0" Width="150" Height="30" Click="OnSaveTest"/>
-        <Separator HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,140,0,0" Width="790" Height="2"/>
-        <TextBlock Text="Вопросы:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,160,0,0" Width="100" Height="20" FontWeight="Bold"/>
-        <ListBox x:Name="LbQuestions" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,190,0,0" Width="350" Height="350" DisplayMemberPath="Text"/>
-        <Button Content="Добавить вопрос" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,550,0,0" Width="120" Height="30" Click="OnAddQuestion"/>
-        <Button Content="Удалить вопрос" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="160,550,0,0" Width="120" Height="30" Click="OnDelQuestion"/>
-        <TextBlock Text="Тип вопроса:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,160,0,0" Width="100" Height="20"/>
-        <ComboBox x:Name="CbType" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="510,160,0,0" Width="250" Height="25" SelectionChanged="CbType_SelectionChanged">
+        Title="Конструктор теста"
+        Style="{StaticResource AppWindow}" WindowStartupLocation="CenterScreen">
+    <Canvas Width="830" Height="620">
+        <TextBlock Canvas.Left="20" Canvas.Top="24" Text="Название теста:"/>
+        <TextBox x:Name="TxtTitle" Canvas.Left="130" Canvas.Top="20" Width="300" Height="25"/>
+        <TextBlock Canvas.Left="450" Canvas.Top="24" Text="Время (мин):"/>
+        <TextBox x:Name="TxtTime" Canvas.Left="540" Canvas.Top="20" Width="60" Height="25" Text="30"/>
+        <TextBlock Canvas.Left="20" Canvas.Top="64" Text="Описание:"/>
+        <TextBox x:Name="TxtDesc" Canvas.Left="130" Canvas.Top="60" Width="600" Height="25"/>
+        <Button Canvas.Left="20" Canvas.Top="100" Width="150" Height="30" Content="Сохранить тест" Click="OnSaveTest" Style="{StaticResource SuccessButton}"/>
+        <Separator Canvas.Left="20" Canvas.Top="140" Width="790"/>
+        <TextBlock Canvas.Left="20" Canvas.Top="160" Text="Вопросы:" FontWeight="Bold"/>
+        <ListBox x:Name="LbQuestions" Canvas.Left="20" Canvas.Top="190" Width="350" Height="350" DisplayMemberPath="Text"/>
+        <Button Canvas.Left="20" Canvas.Top="550" Width="130" Height="30" Content="Добавить вопрос" Click="OnAddQuestion"/>
+        <Button Canvas.Left="160" Canvas.Top="550" Width="130" Height="30" Content="Удалить вопрос" Click="OnDelQuestion" Style="{StaticResource DangerButton}"/>
+        <TextBlock Canvas.Left="400" Canvas.Top="164" Text="Тип вопроса:"/>
+        <ComboBox x:Name="CbType" Canvas.Left="510" Canvas.Top="160" Width="270" Height="25" SelectionChanged="CbType_SelectionChanged">
             <ComboBoxItem Content="Одиночный выбор" Tag="single"/>
             <ComboBoxItem Content="Множественный выбор" Tag="multiple"/>
             <ComboBoxItem Content="Открытый вопрос" Tag="open"/>
         </ComboBox>
-        <TextBlock Text="Баллы:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,200,0,0" Width="100" Height="20"/>
-        <TextBox x:Name="TxtPoints" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="510,200,0,0" Width="60" Height="25" Text="1"/>
-        <TextBlock Text="Текст вопроса:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,240,0,0" Width="100" Height="20"/>
-        <TextBox x:Name="TxtQText" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,270,0,0" Width="380" Height="60" TextWrapping="Wrap"/>
-        <Button Content="Сохранить вопрос" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,345,0,0" Width="150" Height="30" Click="OnSaveQuestion"/>
-        <!-- Блок для открытого вопроса скрыт по умолчанию и расположен ниже кнопки сохранения -->
-        <TextBlock x:Name="LblOpenAnswer" Visibility="Collapsed" Text="Правильный ответ:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,390,0,0" Width="200" Height="20"/>
-        <TextBox x:Name="TxtCorrectAnswer" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,415,0,0" Width="380" Height="70" TextWrapping="Wrap"/>
-        <TextBlock x:Name="LblOptions" Text="Варианты ответов:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,390,0,0" Width="200" Height="20" FontWeight="Bold"/>
-        <ListBox x:Name="LbOptions" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,415,0,0" Width="380" Height="110" DisplayMemberPath="Display"/>
-        <TextBox x:Name="TxtOptText" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,535,0,0" Width="200" Height="25"/>
-        <CheckBox x:Name="ChkCorrect" Content="Правильный" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="610,538,0,0" Width="110" Height="20"/>
-        <Button x:Name="BtnAddOption" Content="Добавить" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,570,0,0" Width="99" Height="25" Click="OnAddOption"/>
-        <Button x:Name="BtnDelOption" Content="Удалить" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="510,570,0,0" Width="99" Height="25" Click="OnDelOption"/>
-    </Grid>
+        <TextBlock Canvas.Left="400" Canvas.Top="204" Text="Баллы:"/>
+        <TextBox x:Name="TxtPoints" Canvas.Left="510" Canvas.Top="200" Width="60" Height="25" Text="1"/>
+        <TextBlock Canvas.Left="400" Canvas.Top="240" Text="Текст вопроса:"/>
+        <TextBox x:Name="TxtQText" Canvas.Left="400" Canvas.Top="270" Width="380" Height="60" TextWrapping="Wrap"/>
+        <Button Canvas.Left="400" Canvas.Top="345" Width="150" Height="30" Content="Сохранить вопрос" Click="OnSaveQuestion" Style="{StaticResource SuccessButton}"/>
+        <TextBlock x:Name="LblOpenAnswer" Visibility="Collapsed" Canvas.Left="400" Canvas.Top="390" Text="Правильный ответ:"/>
+        <TextBox x:Name="TxtCorrectAnswer" Visibility="Collapsed" Canvas.Left="400" Canvas.Top="415" Width="380" Height="70" TextWrapping="Wrap"/>
+        <TextBlock x:Name="LblOptions" Canvas.Left="400" Canvas.Top="390" Text="Варианты ответов:" FontWeight="Bold"/>
+        <ListBox x:Name="LbOptions" Canvas.Left="400" Canvas.Top="415" Width="380" Height="110" DisplayMemberPath="Display"/>
+        <TextBox x:Name="TxtOptText" Canvas.Left="400" Canvas.Top="535" Width="200" Height="25"/>
+        <CheckBox x:Name="ChkCorrect" Canvas.Left="610" Canvas.Top="538" Content="Правильный"/>
+        <Button x:Name="BtnAddOption" Canvas.Left="400" Canvas.Top="570" Width="99" Height="28" Content="Добавить" Click="OnAddOption"/>
+        <Button x:Name="BtnDelOption" Canvas.Left="510" Canvas.Top="570" Width="99" Height="28" Content="Удалить" Click="OnDelOption" Style="{StaticResource DangerButton}"/>
+    </Canvas>
 </Window>

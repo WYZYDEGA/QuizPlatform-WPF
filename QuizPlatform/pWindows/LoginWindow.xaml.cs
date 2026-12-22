@@ -26,5 +26,15 @@ namespace QuizPlatform.pWindows
             next.Show();
             Close();
         }
+        private void OnOpenRegistration(object sender, RoutedEventArgs e)
+        {
+            var w = new RegistrationWindow { Owner = this };
+            if (w.ShowDialog() == true)
+            {
+                TxtLogin.Text = w.RegisteredLogin;
+                TxtPassword.Clear();
+                LblError.Text = "";
+            }
+        }
     }
 }

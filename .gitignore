@@ -22,7 +22,5 @@
 *.tmp
 TestResults/
 
-# Exclude RegistrationWindow for now
-QuizPlatform/pWindows/RegistrationWindow.xaml
-QuizPlatform/pWindows/RegistrationWindow.xaml.cs
+# Exclude
 *.csproj.user

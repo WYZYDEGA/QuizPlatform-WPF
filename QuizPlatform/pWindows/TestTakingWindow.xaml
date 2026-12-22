@@ -1,24 +1,20 @@
 ﻿<Window x:Class="QuizPlatform.pWindows.TestTakingWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:QuizPlatform.pWindows"
-        mc:Ignorable="d"
-        Title="Прохождение теста" Height="500" Width="700">
-    <Grid>
-        <TextBlock x:Name="LblTitle" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,20,0,0" Width="400" Height="30" FontSize="16" FontWeight="Bold"/>
-        <TextBlock Text="Осталось:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="450,20,0,0" Width="60" Height="30"/>
-        <TextBlock x:Name="LblTimer" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="520,20,0,0" Width="100" Height="30" FontSize="16" Foreground="Red"/>
-        <Separator HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,60,0,0" Width="640" Height="2"/>
-        <TextBlock x:Name="TxtQuestion" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,70,0,0" Width="640" Height="50" TextWrapping="Wrap" FontSize="14"/>
-        <TextBox x:Name="TxtOpenAnswer" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,130,0,0" Width="640" Height="200" TextWrapping="Wrap" AcceptsReturn="True"/>
-        <ScrollViewer x:Name="OptionsScroller" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,130,0,0" Width="640" Height="200" VerticalScrollBarVisibility="Auto">
+        Title="Прохождение теста"
+        Style="{StaticResource AppWindow}" WindowStartupLocation="CenterScreen">
+    <Canvas Width="680" Height="430">
+        <Border Canvas.Left="10" Canvas.Top="65" Width="660" Height="280" Background="White" CornerRadius="10"/>
+        <TextBlock x:Name="LblTitle" Canvas.Left="20" Canvas.Top="20" Width="400" Height="30" FontSize="16" FontWeight="Bold"/>
+        <TextBlock Canvas.Left="450" Canvas.Top="23" Text="Осталось:"/>
+        <TextBlock x:Name="LblTimer" Canvas.Left="520" Canvas.Top="20" Width="100" FontSize="16" Foreground="Red"/>
+        <TextBlock x:Name="TxtQuestion" Canvas.Left="20" Canvas.Top="75" Width="640" Height="50" TextWrapping="Wrap" FontSize="14"/>
+        <TextBox x:Name="TxtOpenAnswer" Visibility="Collapsed" Canvas.Left="20" Canvas.Top="130" Width="640" Height="200" TextWrapping="Wrap" AcceptsReturn="True"/>
+        <ScrollViewer x:Name="OptionsScroller" Visibility="Collapsed" Canvas.Left="20" Canvas.Top="130" Width="640" Height="200" VerticalScrollBarVisibility="Auto">
             <StackPanel x:Name="OptionsHost"/>
         </ScrollViewer>
-        <Separator HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,350,0,0" Width="640" Height="2"/>
-        <Button Content="Назад" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="300,380,0,0" Width="80" Height="30" Click="OnPrev"/>
-        <Button Content="Далее" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="400,380,0,0" Width="80" Height="30" Click="OnNext"/>
-        <Button Content="Завершить" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="500,380,0,0" Width="100" Height="30" Click="OnFinish"/>
-    </Grid>
+        <Button Canvas.Left="340" Canvas.Top="370" Width="90" Height="34" Content="Назад" Click="OnPrev" Style="{StaticResource SecondaryButton}"/>
+        <Button Canvas.Left="440" Canvas.Top="370" Width="90" Height="34" Content="Далее" Click="OnNext"/>
+        <Button Canvas.Left="540" Canvas.Top="370" Width="120" Height="34" Content="Завершить" Click="OnFinish" Style="{StaticResource SuccessButton}"/>
+    </Canvas>
 </Window>
