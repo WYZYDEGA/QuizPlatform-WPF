@@ -22,6 +22,7 @@ namespace QuizPlatform.pWindows
         private readonly DispatcherTimer _timer = new();
         private DateTime _deadline;
         private bool _finished;
+        private string? _resultText;
 
         public TestTakingWindow(User student, Test test)
         {
@@ -36,7 +37,15 @@ namespace QuizPlatform.pWindows
 
             LblTitle.Text = test.Title;
             _timer.Interval = TimeSpan.FromSeconds(1);
-            _timer.Tick += (s, a) => { if ((_deadline - DateTime.Now) <= TimeSpan.Zero) Finish(); else LblTimer.Text = (_deadline - DateTime.Now).ToString(@"mm\:ss"); };
+            _timer.Tick += (s, a) =>
+            {
+                if ((_deadline - DateTime.Now) <= TimeSpan.Zero)
+                {
+                    Finish();
+                    ShowResultAndClose();
+                }
+                else LblTimer.Text = (_deadline - DateTime.Now).ToString(@"mm\:ss");
+            };
             _timer.Start();
             this.Closing += TestTakingWindow_Closing;
 
@@ -52,10 +61,16 @@ namespace QuizPlatform.pWindows
 
         private void TestTakingWindow_Closing(object? sender, CancelEventArgs e)
         {
-            if (!_finished && _timer.IsEnabled && MessageBox.Show("Выйти? Попытка будет завершена.", "Подтверждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                Finish();
-            else if (!_finished)
-                e.Cancel = true;
+            if (!_finished && _timer.IsEnabled)
+            {
+                if (MessageBox.Show("Выйти? Попытка будет завершена.", "Подтверждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                {
+                    Finish();
+                    MessageBox.Show(_resultText!);
+                }
+                else
+                    e.Cancel = true;
+            }
         }
 
         private bool _loadingQuestion;
@@ -161,7 +176,14 @@ namespace QuizPlatform.pWindows
             RenderQuestion();
         }
 
-        private void OnFinish(object s, RoutedEventArgs e) { if (MessageBox.Show("Завершить тест?", "", MessageBoxButton.YesNo) == MessageBoxResult.Yes) Finish(); }
+        private void OnFinish(object s, RoutedEventArgs e)
+        {
+            if (MessageBox.Show("Завершить тест?", "", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            {
+                Finish();
+                ShowResultAndClose();
+            }
+        }
 
         private void CaptureCurrentAnswer()
         {
@@ -182,6 +204,12 @@ namespace QuizPlatform.pWindows
             }
 
             StoreMultiAnswer(q.Id);
+        }
+
+        private void ShowResultAndClose()
+        {
+            MessageBox.Show(_resultText!);
+            Close();
         }
 
         private void Finish()
@@ -222,8 +250,7 @@ namespace QuizPlatform.pWindows
             }
 
             App.Db.FinishAttempt(_attemptId, score, max);
-            MessageBox.Show($"Тест завершён!\nРезультат: {score} из {max}");
-            Close();
+            _resultText = $"Тест завершён!\nРезультат: {score} из {max}";
         }
     }
 }
