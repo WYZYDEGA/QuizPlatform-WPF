@@ -119,15 +119,15 @@ dotnet run
 
 | Вход | Регистрация |
 |---|---|
-| ![Login](docs/login.png) | ![Registration](docs/registration.png) |
+| ![Login](login.png) | ![Registration](registration.png) |
 
 | Кабинет преподавателя | Конструктор теста |
 |---|---|
-| ![Teacher](docs/teacher.png) | ![Constructor](docs/constructor.png) |
+| ![Teacher](teacher.png) | ![Constructor](constructor.png) |
 
-| Прохождение теста | Статистика |
-|---|---|
-| ![Test](docs/test.png) | ![Statistics](docs/statistics.png) |
+| Меню выбора теста | Прохождение теста | Статистика |
+|---|---|---|
+| ![Test](test.png) | ![TestTaking](test_taking.png) | ![Statistics](statistics.png) |
 
 ## Проверка ответов
 
