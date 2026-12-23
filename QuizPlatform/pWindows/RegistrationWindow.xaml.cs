@@ -38,7 +38,7 @@ namespace QuizPlatform.pWindows
             var role = (string)((ComboBoxItem)CbRole.SelectedItem).Tag;
             if (!App.Db.Register(login, password, role))
             {
-                MessageBox.Show("Такой логин уже существует");
+                RegLblError.Text = "Такой логин уже существует";
                 return;
             }
 
@@ -48,6 +48,10 @@ namespace QuizPlatform.pWindows
                 RegLblError.Text = "Неверный логин или пароль";
                 return;
             }
+
+            RegisteredLogin = login;
+            MessageBox.Show("Пользователь зарегистрирован", " ", MessageBoxButton.OK, MessageBoxImage.Information);
+            DialogResult = true;
         }
     }
 }

@@ -19,20 +19,24 @@ namespace QuizPlatform.pWindows
             InitializeComponent();
             _teacher = t;
             _tests = App.Db.GetAllTests();
-            CbTest.ItemsSource = _tests;
 
+            var testItems = new List<Test> { new Test { Id = 0, Title = "Все тесты" } };
+            testItems.AddRange(_tests);
+            CbTest.ItemsSource = testItems;
+            //CbTest.SelectedIndex = 0;
             var students = App.Db.GetAllStudents();
+            students.Insert(0, new User { Id = 0, FullName = "Все студенты" });
             CbStudent.ItemsSource = students;
             CbStudent.DisplayMemberPath = "FullName";
             CbStudent.SelectedValuePath = "Id";
+            //CbStudent.SelectedIndex = 0;
+
+            UpdateStatistics(CurrentAttempts());
         }
 
         private void OnFilterChanged(object s, SelectionChangedEventArgs e)
         {
-            var attempts = App.Db.GetAllAttempts();
-            if (CbTest.SelectedItem is Test test) attempts = attempts.Where(a => a.TestId == test.Id).ToList();
-            if (CbStudent.SelectedItem is User student) attempts = attempts.Where(a => a.StudentId == student.Id).ToList();
-            UpdateStatistics(attempts);
+            UpdateStatistics(CurrentAttempts());
         }
 
         private void UpdateStatistics(List<Attempt> attempts)
@@ -62,15 +66,14 @@ namespace QuizPlatform.pWindows
             };
 
             var maxCount = distribution.Max(d => d.Count);
-            LblDistribution.Text = string.Join(Environment.NewLine, distribution.Select(d =>
-                $"{d.Range,-10} {new string('█', maxCount > 0 ? d.Count * 30 / maxCount : 0),-30} {d.Count}"));
+            LblDistribution.Text = string.Join(Environment.NewLine, distribution.Select(d => $"{d.Range,-10} {new string('█', maxCount > 0 ? d.Count * 30 / maxCount : 0),-30} {d.Count}"));
         }
 
         private List<Attempt> CurrentAttempts()
         {
             var attempts = App.Db.GetAllAttempts();
-            if (CbTest.SelectedItem is Test test) attempts = attempts.Where(a => a.TestId == test.Id).ToList();
-            if (CbStudent.SelectedItem is User student) attempts = attempts.Where(a => a.StudentId == student.Id).ToList();
+            if (CbTest.SelectedItem is Test test && test.Id > 0) attempts = attempts.Where(a => a.TestId == test.Id).ToList();
+            if (CbStudent.SelectedItem is User student && student.Id > 0) attempts = attempts.Where(a => a.StudentId == student.Id).ToList();
             return attempts;
         }
 
@@ -83,7 +86,7 @@ namespace QuizPlatform.pWindows
             if (dlg.ShowDialog() == true)
             {
                 ExportService.ExportToExcel(dlg.FileName, CurrentAttempts(), TestDict(), StudentDict(CurrentAttempts()));
-                MessageBox.Show("Файл сохранён: " + dlg.FileName);
+                MessageBox.Show("Файл сохранён: " + dlg.FileName," ", MessageBoxButton.OK,MessageBoxImage.Information);
             }
         }
     }
